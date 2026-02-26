@@ -4,100 +4,96 @@
     <meta charset="UTF-8">
     <title>Supremacy Edu - Signup</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- Stylesheet -->
     <link rel="stylesheet" href="auth.css">
-
-    <!-- Google Identity Services -->
-    <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body class="auth-page">
 
-<header>
-   <a href="index.html" class="back-btn">
-    ← Back to Website
-</a>
-</header>
+    <header>
+        <a href="index.html" class="back-btn">← Back to Website</a>
+    </header>
 
-<div class="signup-card">
+    <div class="signup-card">
+        <h2>Create Your Account</h2>
+        <p>Sign up to access the Referrer portal</p>
 
-    <h2>Create Your Account</h2>
-    <p>Sign up to access the Referrer portal</p>
+        <div class="input-group">
+            <input type="text" id="fullName" placeholder="Full Name" required>
+        </div>
+        <div class="input-group">
+            <input type="tel" id="phone" placeholder="Phone Number" pattern="[0-9]{10}" maxlength="10" inputmode="numeric" required>
+        </div>
+        <div class="input-group">
+            <input type="email" id="email" placeholder="Email Address" required>
+        </div>
+        <div class="input-group">
+            <input type="password" id="password" placeholder="Password" required>
+        </div>
+        <div class="input-group" id="referralGroup" style="display: none;">
+            <input type="text" id="referralCode" placeholder="Referral Code (Optional)">
+        </div>
 
-    <!-- Manual Signup Form -->
-    <div class="input-group">
-        <input type="text" id="fullName" placeholder="Full Name" required>
-    </div>
-    <div class="input-group">
-    <input 
-        type="tel" 
-        id="phone" 
-        name="phone"
-        placeholder="Phone Number"
-        pattern="[0-9]{10}"
-        maxlength="10"
-        inputmode="numeric"
-        required>
-</div>
-    <div class="input-group">
-        <input type="email" id="email" placeholder="Email Address" required>
-    </div>
-    <div class="input-group">
-        <input type="password" id="password" placeholder="Password" required>
-    </div>
-    <div class="input-group" id="referralGroup" style="display: none;">
-        <input type="text" id="referralCode" placeholder="Referral Code (Optional)">
-    </div>
+        <div class="options">
+            <label><input type="checkbox" id="terms" required> I agree to Terms & Conditions</label>
+        </div>
 
-    <div class="options">
-        <label><input type="checkbox" id="terms" required> I agree to Terms & Conditions</label>
+        <button class="primary-btn" onclick="handleSignup()">Sign Up</button>
+        
+        <div id="message" style="margin-top: 10px; text-align: center; color: red;"></div>
+
+        <div class="login-link">
+            Already have an account? <a href="login.html">Login</a>
+        </div>
     </div>
 
-    <button class="primary-btn" onclick="handleSignup()" href="dashboard.html">Sign Up</button>
-    
-    <div id="message" style="margin-top: 10px; text-align: center;"></div>
+    <script type="module">
+        import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm'
 
-    <div class="login-link">
-        Already have an account? <a href="login.html">Login</a>
-    </div>
-</div>
+        // TODO: Replace with your Supabase Project URL and Anon Key
+        const supabaseUrl = 'sb_publishable_er7TxyaoL2bTTUAKKEplfA_vj5IHVxM';
+        const supabaseAnonKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRsc3pxYXN2cXVianVqa293cnRsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzIxMjQxOTUsImV4cCI6MjA4NzcwMDE5NX0.BBgj6hx8OD8GneOdali0dLwR9Yrpo6_kqfM-Iwo0G5o';
+        const supabase = createClient(supabaseUrl, supabaseAnonKey);
 
-
-
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-  import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyAHDW8MiALUVeYq85zaX42QlIfjgv03pdY",
-    authDomain: "supremacy-edu.firebaseapp.com",
-    projectId: "supremacy-edu",
-    storageBucket: "supremacy-edu.firebasestorage.app",
-    messagingSenderId: "27734178150",
-    appId: "1:27734178150:web:148ae0789d778b034e30a7",
-    measurementId: "G-4J3RN7Q5N6"
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-
-  window.handleLogin = async () => {
-    const email = document.getElementById('email').value.trim();
+        window.handleSignup = async () => {
+    const email = document.getElementById('email').value;
     const password = document.getElementById('password').value;
-
-    if(!email || !password) {
-        alert("Please enter both email and password.");
-        return;
-    }
+    const fullName = document.getElementById('fullName').value;
+    const phone = document.getElementById('phone').value;
 
     try {
-      await signInWithEmailAndPassword(auth, email, password);
-      window.location.href = "dashboard.html";
-    } catch (error) {
-      alert("Login Error: " + error.message);
-    }
-  };
-</script>
+        // 1. Create the Auth User
+        const { data: authData, error: authError } = await supabase.auth.signUp({
+            email: email,
+            password: password,
+        });
 
+        if (authError) throw authError;
+
+        if (authData.user) {
+            // 2. Generate a simple unique referral code (e.g., NAME123)
+            const randomID = Math.random().toString(36).substring(2, 7).toUpperCase();
+            const referralCode = `${fullName.substring(0, 3).toUpperCase()}-${randomID}`;
+
+            // 3. Insert into the 'profiles' table
+            const { error: profileError } = await supabase
+                .from('profiles')
+                .insert([
+                    { 
+                        id: authData.user.id, // Links to the Auth ID
+                        name: fullName, 
+                        phone: phone,
+                        referral_code: referralCode
+                    }
+                ]);
+
+            if (profileError) throw profileError;
+
+            alert("Signup successful! Please login.");
+            window.location.href = "login.html";
+        }
+    } catch (err) {
+        alert(err.message);
+    }
+};
+    </script>
 </body>
-</html>
+</html>v

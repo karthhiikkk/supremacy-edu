@@ -1,19 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Referrer Dashboard - Supremacy Edu</title>
-  
-  <link rel="stylesheet" href="dash.css">
-  <link rel="stylesheet" href="form.css">
-  <link rel="stylesheet" href="plan.css">
-  
+
+  <link rel="stylesheet" href="dash.css" />
+  <link rel="stylesheet" href="form.css" />
+  <link rel="stylesheet" href="plan.css" />
+
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 </head>
 <body>
 
 <div class="dashboard-layout">
+
+  <!-- SIDEBAR -->
   <aside class="sidebar">
     <div class="sidebar-header">
       <div class="sidebar-logo">
@@ -21,206 +23,181 @@
         <h2>Supremacy Edu</h2>
       </div>
     </div>
+
     <nav class="sidebar-nav">
       <div class="nav-section">Main</div>
-      <a href="#" class="nav-item active" data-page="dashboard">Dashboard</a>
-      <a href="#" class="nav-item" data-page="referrals">My Referrals</a>
-      <a href="#" class="nav-item" data-page="commissions">My Commissions</a>
-      <a href="#" class="nav-item" data-page="payouts">Payouts</a>
-      <a href="#" class="nav-item" data-page="plans">Plans</a>
+      <a class="nav-item active">Dashboard</a>
+      <a class="nav-item">My Referrals</a>
+      <a class="nav-item">Commissions</a>
+      <a class="nav-item">Payouts</a>
+      <a class="nav-item">Plans</a>
     </nav>
   </aside>
 
+  <!-- MAIN -->
   <main class="main-content">
     <div class="top-bar">
-      <h1 class="page-title">Referrer Dashboard</h1>
-      <div class="user-menu">
-        <div class="user-info">
-          <div class="user-name" id="userName">Loading...</div>
-          <div class="user-role">Referrer</div>
-        </div>
-        <button class="logout-btn" onclick="logout()">Logout</button>
+      <h1>Referrer Dashboard</h1>
+      <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Total Referrals</div>
+        <div class="stat-value">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Earnings</div>
+        <div class="stat-value">₹0</div>
       </div>
     </div>
 
-    <div id="content">
-      <div class="stats-grid">
-        <div class="stat-card"><div class="stat-label">Total Referrals</div><div class="stat-value" id="totalReferrals">0</div></div>
-        <div class="stat-card"><div class="stat-label">Total Earnings</div><div class="stat-value" id="totalEarnings">₹0</div></div>
+    <div class="table-container">
+      <div class="table-header">
+        <h3>Plan Status</h3>
+        <button class="btn btn-primary" onclick="openDetailsModal()">Buy / Upgrade Plan</button>
       </div>
-
-      <div class="table-container" id="planStatus" style="margin-bottom: 24px;">
-        <div class="table-header">
-          <h3 class="table-title">Plan Status</h3>
-          <button class="btn btn-primary" onclick="startOnboardingFlow()">Upgrade / Buy Plan</button>
-        </div>
-        <div style="padding: 24px;">
-          <p><strong>Plan Status:</strong> <span id="planStatusText">No Active Plan</span></p>
-        </div>
-      </div>
+      <p><strong>Status:</strong> No Active Plan</p>
     </div>
   </main>
 </div>
-<div class="modal-overlay" id="detailsModal" style="display: none;">
-  <div class="form-card" style="background: white; padding: 30px; border-radius: 8px; max-width: 400px; margin: 10% auto;">
-    <div class="brand">
-      <h2>Enrollment Details</h2>
-      <p>Please confirm your details and RDE Code.</p>
-    </div>
-    
-    <form id="enrollmentForm">
-      <div class="input-group">
-        <label>Full Name</label>
-        <input type="text" id="full-name" required>
-      </div>
-      <div class="input-group">
-        <label>WhatsApp Number</label>
-        <input type="tel" id="contact2" pattern="[6-9][0-9]{9}" title="Valid 10-digit Indian number" required>
-      </div>
-      <div class="input-group">
-        <label>Referrer Code (RDE)</label>
-        <input type="text" id="rde-code" placeholder="Enter RDE ID" required>
-        <small id="rde-error" style="color: red; display: none;">Invalid or missing RDE code.</small>
-      </div>
-      
-      <button type="submit" id="verifyBtn" class="primary-btn" style="width: 100%; margin-top: 15px;">
-        Verify & Continue →
-      </button>
-      <button type="button" onclick="closeModals()" style="width: 100%; margin-top: 10px; background: transparent; border: none; color: #666; cursor: pointer;">Cancel</button>
+
+<!-- STEP 1: USER DETAILS -->
+<div class="modal-overlay" id="detailsModal">
+  <div class="form-card">
+    <h2>Enrollment Details</h2>
+
+    <form id="detailsForm">
+      <input id="fullName" placeholder="Full Name" required />
+      <input id="phone" placeholder="WhatsApp Number" pattern="[6-9][0-9]{9}" required />
+      <input id="rdeCode" placeholder="RDE Code" required />
+      <small id="rdeError" style="color:red;display:none;"></small>
+
+      <button type="submit">Verify & Continue</button>
+      <button type="button" onclick="closeAll()">Cancel</button>
     </form>
   </div>
 </div>
 
-<div class="modal-overlay" id="planModal" style="display: none; background: rgba(0,0,0,0.8); overflow-y: auto;">
-  <div class="plan-section" style="background: white; padding: 40px; border-radius: 12px; max-width: 900px; margin: 5% auto;">
-    <h2 class="section-title" style="text-align: center;">Choose Your Learning Plan</h2>
-    
-    <div class="plan-grid" style="display: flex; gap: 20px; justify-content: center;">
-      <div class="plan-card" style="border: 1px solid #ccc; padding: 20px; border-radius: 8px; flex: 1;">
-        <h3>Student Basic</h3><p class="price">₹99</p>
-        <button class="btn-primary select-plan" onclick="processPayment('basic', 99)" style="width: 100%;">Activate Basic</button>
+<!-- STEP 2: PLANS -->
+<div class="modal-overlay" id="planModal">
+  <div class="plan-section">
+    <h2>Select Plan</h2>
+
+    <div class="plan-grid">
+      <div class="plan-card">
+        <h3>Basic</h3>
+        <p>₹99</p>
+        <button onclick="startPayment('basic')">Pay ₹99</button>
       </div>
-      <div class="plan-card popular" style="border: 2px solid #0056b3; padding: 20px; border-radius: 8px; flex: 1;">
-        <h3>Premium Plan</h3><p class="price">₹3,999</p>
-        <button class="btn-primary select-plan" onclick="processPayment('premium', 3999)" style="width: 100%;">Activate Premium</button>
+
+      <div class="plan-card popular">
+        <h3>Premium</h3>
+        <p>₹3999</p>
+        <button onclick="startPayment('premium')">Pay ₹3999</button>
       </div>
     </div>
   </div>
 </div>
 
-<div class="modal-overlay" id="successModal" style="display: none;">
-  <div class="form-card" style="background: white; padding: 40px; border-radius: 8px; max-width: 400px; margin: 10% auto; text-align: center;">
-    <div style="font-size: 48px; margin-bottom: 20px;">🎉</div>
-    <h2 style="color: #28a745;">Payment Successful!</h2>
-    <p>Your receipt and details have been sent via WhatsApp/SMS.</p>
-    <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin: 20px 0;">
-        <p style="margin: 0; font-size: 14px; color: #666;">Your Personal Referrer ID:</p>
-        <h3 id="new-referrer-id" style="margin: 10px 0 0 0; color: #0056b3; letter-spacing: 2px;">LOADING...</h3>
-    </div>
-    <button onclick="window.location.reload()" class="btn-primary" style="width: 100%;">Go to Dashboard</button>
+<!-- SUCCESS -->
+<div class="modal-overlay" id="successModal">
+  <div class="form-card" style="text-align:center">
+    <h2>🎉 Payment Successful</h2>
+    <p>Your Referrer ID:</p>
+    <h3 id="refId">—</h3>
+    <button onclick="location.reload()">Go to Dashboard</button>
   </div>
 </div>
 
 <script>
-  const API_URL = 'https://api.supremacyedu.com/api'; 
-  let pendingUserDetails = {}; 
+const API = "https://api.supremacyedu.com/api";
+let userData = {};
 
-  function startOnboardingFlow() {
-    document.getElementById('detailsModal').style.display = 'block';
+// OPEN / CLOSE
+function openDetailsModal() {
+  document.getElementById("detailsModal").style.display = "block";
+}
+
+function closeAll() {
+  document.querySelectorAll(".modal-overlay").forEach(m => m.style.display = "none");
+}
+
+// LOGOUT
+function logout() {
+  localStorage.clear();
+  window.location.href = "/login.html";
+}
+
+// STEP 1: VERIFY RDE
+document.getElementById("detailsForm").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  const rde = rdeCode.value.trim();
+  rdeError.style.display = "none";
+
+  const res = await fetch(`${API}/verify-rde`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ rdeCode: rde })
+  });
+
+  const data = await res.json();
+
+  if (!data.isValid) {
+    rdeError.innerText = "Invalid RDE Code";
+    rdeError.style.display = "block";
+    return;
   }
 
-  // STEP 1: Verify RDE Code with Backend (Google Sheets)
-  document.getElementById("enrollmentForm").addEventListener("submit", async function(e) {
-    e.preventDefault();
-    
-    const verifyBtn = document.getElementById('verifyBtn');
-    const rdeError = document.getElementById('rde-error');
-    const rdeCode = document.getElementById("rde-code").value.trim();
-    
-    verifyBtn.innerText = "Verifying Code...";
-    verifyBtn.disabled = true;
-    rdeError.style.display = 'none';
+  userData = {
+    name: fullName.value.trim(),
+    phone: phone.value.trim(),
+    rdeCode: rde
+  };
 
-    try {
-        // Ask Backend if RDE exists in Google Sheet
-        const response = await fetch(`${API_URL}/verify-rde`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ rdeCode: rdeCode })
-        });
-        
-        const data = await response.json();
+  closeAll();
+  document.getElementById("planModal").style.display = "block";
+});
 
-        if (data.isValid) {
-            // Success! Save details and move to Plan Selection
-            pendingUserDetails = {
-                fullName: document.getElementById("full-name").value.trim(),
-                contact2: document.getElementById("contact2").value.trim(),
-                rdeCode: rdeCode
-            };
-            document.getElementById('detailsModal').style.display = 'none';
-            document.getElementById('planModal').style.display = 'block';
-        } else {
-            // Invalid code
-            rdeError.innerText = "This RDE code does not exist.";
-            rdeError.style.display = 'block';
-        }
-    } catch (err) {
-        rdeError.innerText = "Error connecting to server. Try again.";
-        rdeError.style.display = 'block';
-    } finally {
-        verifyBtn.innerText = "Verify & Continue →";
-        verifyBtn.disabled = false;
+// STEP 2: PAYMENT
+async function startPayment(plan) {
+  const res = await fetch(`${API}/payment/create-order`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ ...userData, plan })
+  });
+
+  const order = await res.json();
+
+  const rzp = new Razorpay({
+    key: "rzp_live_YOUR_KEY",
+    order_id: order.orderId,
+    amount: order.amount,
+    currency: "INR",
+    name: "Supremacy Edu",
+
+    handler: async response => {
+      const verify = await fetch(`${API}/payment/verify-payment`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...response, ...userData })
+      });
+
+      const result = await verify.json();
+
+      if (result.success) {
+        closeAll();
+        document.getElementById("refId").innerText = result.referrerId;
+        document.getElementById("successModal").style.display = "block";
+      } else {
+        alert("Payment verification failed");
+      }
     }
   });
 
-  // STEP 2 & 3: Payment & Success Screen
-  async function processPayment(planType, price) {
-    const user = JSON.parse(localStorage.getItem('user'));
-    const payload = { ...pendingUserDetails, userId: user ? user.id : null, planType: planType };
-
-    try {
-        const response = await fetch(`${API_URL}/payment/create-order`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
-        });
-        const orderData = await response.json();
-
-        const options = {
-            key: "YOUR_RAZORPAY_KEY",
-            amount: orderData.amount,
-            currency: "INR",
-            name: "Supremacy Edu",
-            order_id: orderData.orderId,
-            handler: async function (paymentResponse) {
-                // Verify payment on backend (Backend will send WhatsApp/SMS during this step)
-                const verifyRes = await fetch(`${API_URL}/payment/verify-payment`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ ...payload, ...paymentResponse })
-                });
-                
-                const verifyData = await verifyRes.json();
-                
-                if (verifyData.success) {
-                    // Show Success Modal with new Referrer ID
-                    document.getElementById('planModal').style.display = 'none';
-                    document.getElementById('successModal').style.display = 'block';
-                    document.getElementById('new-referrer-id').innerText = verifyData.newReferrerId;
-                }
-            }
-        };
-        const rzp = new Razorpay(options);
-        rzp.open();
-    } catch (err) {
-        alert("Payment gateway error.");
-    }
-  }
-
-  function closeModals() {
-    document.querySelectorAll('.modal-overlay').forEach(m => m.style.display = 'none');
-  }
+  rzp.open();
+}
 </script>
 
 </body>
