@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Supremacy Edu</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="icon" href="src/logo_b.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="auth.css">
+
+    <!-- Google Identity Script -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+
+
+<body class="auth-page">
+
+<header>
+   <a href="index.html" class="back-btn">
+    ← Back to Website
+</a>
+</header>
+<div class="login-card">
+
+    <h2>Referrer Login</h2>
+    <p>Access your referral dashboard</p>  
+
+   
+    <div class="input-group">
+        <input 
+        type="tel" 
+        id="phone" 
+        name="phone"
+        placeholder="Phone Number"
+        pattern="[0-9]{10}"
+        maxlength="10"
+        inputmode="numeric"
+        required>
+</div>
+
+    <div class="input-group">
+        <input type="password" id="password" placeholder="Password" required>
+    </div>
+
+    <div class="options">
+        <label><input type="checkbox"> Remember Me</label>
+        <a href="#">Forgot Password?</a>
+    </div>
+
+    <button class="primary-btn" onclick="handleLogin()">Login as Referrer</button>
+    
+    <div id="message" style="margin-top: 10px; text-align: center;"></div>
+
+    <div class="signup">
+        Don't have an account? <a href="signup.html">Sign Up</a>
+    </div>
+
+</div>
+
+<!-- NAV TOGGLE SCRIPT -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navMenu = document.querySelector('nav');
+    
+        // 1. Check if elements exist before adding listeners to avoid errors
+        if (menuToggle && navMenu) {
+            menuToggle.addEventListener('click', (e) => {
+                e.stopPropagation(); // Prevents click from bubbling
+                navMenu.classList.toggle('active');
+            });
+    
+            // 2. Close menu when clicking any link inside
+            const navLinks = navMenu.querySelectorAll('a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    navMenu.classList.remove('active');
+                });
+            });
+    
+            // 3. Optional: Close menu if user clicks anywhere outside the menu
+            document.addEventListener('click', (e) => {
+                if (!navMenu.contains(e.target) && !menuToggle.contains(e.target)) {
+                    navMenu.classList.remove('active');
+                }
+            });
+        }
+    });
+    </script>
+
+<!-- Backend Integration Script -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+  import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+  import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+  // Your web app's Firebase configuration (Copy this from Firebase Project Settings)
+  const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "your-project.firebaseapp.com",
+    projectId: "your-project",
+    storageBucket: "your-project.appspot.com",
+    messagingSenderId: "your-id",
+    appId: "your-app-id"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  // Expose functions to the window so your buttons can find them
+  window.handleSignup = async () => {
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+    const fullName = document.getElementById('fullName').value;
+
+    try {
+      // 1. Create the Auth Account
+      const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+      const user = userCredential.user;
+
+      // 2. Save Extra Info (Phone, Name) to Firestore
+      await setDoc(doc(db, "users", user.uid), {
+        fullName: fullName,
+        email: email,
+        phone: document.getElementById('phone').value,
+        referralCode: "REF-" + Math.random().toString(36).substr(2, 5).toUpperCase(),
+        points: 0
+      });
+
+      alert("Success!");
+      window.location.href = "dashboard.html";
+    } catch (error) {
+      console.error(error.message);
+    }
+  };
+</script>
+</body>
+</html>
+

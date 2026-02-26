@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Choose Student Plan - Supremacy Edu</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="plan.css">
+</head>
+
+<body>
+
+
+<header>
+    <div class="nav-brand">
+        <button class="menu-toggle" onclick="toggleSidebar()">
+  ☰
+</button>
+        <img src="src/logo_b.png" alt="Supremacy Edu logo" class="logo">
+        <div class="site-title">
+            <span class="site-name">Supremacy Edu</span>
+            <span class="site-subtitle">Learn Beyond</span>
+        </div>
+    </div>
+
+    <!-- Hamburger Icon (Mobile Only) -->
+    <div class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <nav id="nav-menu">
+        <a href="index.html">Back</a>
+        
+    </nav>
+</header>
+
+<section class="plan-section">
+    <h2 class="section-title">Choose Your Learning Plan</h2>
+    <p class="plan-subtitle">
+        Select a plan to activate your dashboard and access your learning journey.
+    </p>
+
+    <div class="plan-grid">
+
+        <!-- Basic Plan -->
+        <div class="plan-card">
+            <h3>Student Basic</h3>
+            <p class="price">₹99 <span>/ One-Time • Inclusive of Tax</span></p>
+
+            <ul>
+                <li>✔ Student Dashboard Access</li>
+                <li>✔ Bot-Based Support</li>
+                <li>✔ Admission Tracking</li>
+                <li>✔ Referral Code Usage</li>
+                <li>✔ Digital Notifications</li>
+                <li>✖ Refund Policy (Non-Refundable)</li>
+            </ul>
+
+            <button class="btn-primary select-plan" data-plan="basic">
+                Activate Basic Plan
+            </button>
+        </div>
+
+        <!-- Premium Plan -->
+        <div class="plan-card popular">
+            <div class="badge">Recommended</div>
+
+            <h3>Premium Learning Plan</h3>
+            <p class="price">₹3,999 <span>/ Inclusive of Tax</span></p>
+
+            <ul>
+                <li>✔ Everything in Basic</li>
+                <li>✔ Live Agent Support</li>
+                <li>✔ Refundable*</li>
+                <li>✔ Priority Admission Processing</li>
+                <li>✔ Dedicated Academic Counsellor</li>
+                <li>✔ Advanced Performance Analytics</li>
+                <li>✔ Fee Payment Assistance</li>
+            </ul>
+
+            <button class="btn-primary select-plan" data-plan="premium">
+                Activate Premium Plan
+            </button>
+
+            <small style="display:block;margin-top:10px;color:#64748b;">
+                *Refund subject to approval & terms.
+            </small>
+        </div>
+
+    </div>
+</section>
+
+<footer class="footer">
+    © 2026 Supremacy Edu Corp. | Student Plans
+</footer>
+
+<script>
+    document.querySelectorAll(".select-plan").forEach(button => {
+        button.addEventListener("click", function() {
+            const selectedPlan = this.getAttribute("data-plan");
+
+            // Later connect this to Razorpay order API
+            alert("Proceeding to payment for: " + selectedPlan);
+        });
+    });
+</script>
+
+</body>
+</html>

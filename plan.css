@@ -1,0 +1,201 @@
+/* ===============================
+   PLAN PAGE STYLING
+================================= */
+
+.plan-section {
+    padding: 100px 20px;
+    text-align: center;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.plan-subtitle {
+    margin-bottom: 60px;
+    color: #64748b;
+    font-size: 16px;
+}
+
+/* Grid Layout */
+.plan-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 40px;
+}
+
+/* Plan Card */
+.plan-card {
+    background: #ffffff;
+    padding: 50px 30px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+    position: relative;
+    transition: all 0.3s ease;
+    border: 1px solid #f1f5f9;
+}
+
+.plan-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+}
+
+/* Highlight Premium */
+.plan-card.popular {
+    border: 2px solid #2563eb;
+    transform: scale(1.03);
+}
+
+.plan-card.popular:hover {
+    transform: scale(1.05);
+}
+
+/* Badge */
+.badge {
+    position: absolute;
+    top: -14px;
+    right: 25px;
+    background: #2563eb;
+    color: white;
+    padding: 6px 14px;
+    font-size: 12px;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+/* Plan Title */
+.plan-card h3 {
+    font-size: 22px;
+    margin-bottom: 20px;
+    color: #1e293b;
+}
+
+/* Pricing */
+.price {
+    font-size: 34px;
+    font-weight: bold;
+    color: #2563eb;
+    margin-bottom: 25px;
+}
+
+.price span {
+    display: block;
+    font-size: 14px;
+    font-weight: normal;
+    color: #64748b;
+    margin-top: 6px;
+}
+
+/* Features List */
+.plan-card ul {
+    list-style: none;
+    text-align: left;
+    margin-bottom: 35px;
+    padding-left: 0;
+}
+
+.plan-card ul li {
+    margin-bottom: 12px;
+    font-size: 15px;
+    color: #334155;
+}
+
+/* Buttons */
+.plan-card button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.plan-card button:hover {
+    background: #1d4ed8;
+}
+
+/* Refund Note */
+.plan-card small {
+    font-size: 12px;
+    color: #64748b;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .plan-section {
+        padding: 60px 15px;
+    }
+
+    .plan-card {
+        padding: 40px 20px;
+    }
+
+    .price {
+        font-size: 28px;
+    }
+}
+
+.logo {
+    height: 45px;
+  }
+
+footer {
+    background: var(--dark-alt);
+    color: var(--light);
+    text-align: center;
+    padding: 20px;
+    font-size: 14px;
+  }
+
+  header {
+    background: var(--nav-bg);
+    color: var(--nav-text);
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+  }
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+   .logo {
+    height: 45px;
+  }
+  
+  .site-title {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+  }
+  
+  .site-name {
+    font-size: 20px;
+    font-weight: 700;
+  }
+  
+  .site-subtitle {
+    font-size: 12px;
+    color: #64748b;
+    font-weight: 500;
+  }
+  
+  nav {
+    display: flex;
+    align-items: center;
+  }
+  
+  nav a {
+    color: var(--nav-text);
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  
