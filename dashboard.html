@@ -9,18 +9,17 @@
   
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 </head>
-<body style="display: none;"> <div class="dashboard-layout">
+<body style="display: none;"> 
+  <div class="dashboard-layout">
   <aside class="sidebar">
     <div class="sidebar-logo">
-      <img src="src/logo_w.png" alt="Logo">
       <h2>Supremacy Edu</h2>
     </div>
-
     <nav class="sidebar-nav">
-      <a href="#" class="nav-item active">Dashboard</a>
-      <a href="#" class="nav-item">My Referrals</a>
-      <a href="#" class="nav-item">Commissions</a>
-      <a href="#" class="nav-item">Payouts</a>
+      <a class="nav-item active">Dashboard</a>
+      <a class="nav-item">My Referrals</a>
+      <a class="nav-item">Commissions</a>
+      <a class="nav-item">Payouts</a>
     </nav>
   </aside>
 
@@ -30,29 +29,33 @@
         <h1 class="page-title" id="welcomeText">Welcome back!</h1>
         <p class="page-subtitle">Manage your referrals and track your earnings.</p>
       </div>
-      <button class="logout-btn" onclick="logout()">Log Out</button>
+      <button class="btn btn-danger" onclick="logout()">Log Out</button>
     </div>
 
     <div class="stats-grid">
-      <div class="stat-card">
+      <div class="card">
         <div class="stat-label">Total Referrals</div>
         <div class="stat-value" id="statReferrals">0</div>
       </div>
-      <div class="stat-card">
+      <div class="card">
         <div class="stat-label">Total Earnings</div>
         <div class="stat-value" id="statEarnings">₹0</div>
       </div>
     </div>
 
-    <div class="content-card">
-      <div class="card-header">
-        <span class="card-title">Your Active Plan</span>
-        <button class="btn-primary" onclick="openDetailsModal()">Enroll / Upgrade Plan</button>
+    <div class="card">
+      <div class="plan-section">
+      <div class="plan-header">
+        Your Active Plan
+        <button class="btn btn-primary" onclick="openDetailsModal()">Enroll / Upgrade Plan</button>
       </div>
-      <div id="planStatusInfo" style="color: #64748B;">
-        <p><strong>Status:</strong> No Active Plan</p>
-        <p style="margin-top: 10px; font-size: 14px;">Please complete your enrollment to receive your unique Referrer ID.</p>
+      <div class="plan-status" id="planStatusInfo">
+        <strong>Status:</strong> No Active Plan
       </div>
+      <div class="plan-helper">
+        Please complete your enrollment to receive your unique Referrer ID.
+      </div>
+    </div>
     </div>
   </main>
 </div>
@@ -63,16 +66,68 @@
     <p>Confirm your info and enter the RDE Code provided to you.</p>
 
     <form id="detailsForm">
-      <input type="text" id="fullName" placeholder="Full Name" required />
-      <input type="tel" id="phone" placeholder="WhatsApp Number" pattern="[0-9]{10}" required />
-      <input type="text" id="rdeCode" placeholder="RDE Code (Who referred you?)" required />
-      <small id="rdeError" style="color:red; display:none; margin-bottom: 10px;"></small>
+      <div class="form-group">
+        <input type="text" id="fullName" placeholder="Full Name" required />
+      </div>
+      <div class="form-group">
+        <input type="tel" id="phone" placeholder="WhatsApp Number (10 digits)" pattern="[0-9]{10}" required />
+      </div>
+      <div class="form-group">
+        <input type="text" id="rdeCode" placeholder="RDE Code (Who referred you?)" required />
+      </div>
+      <small id="rdeError" style="color:#EF4444; display:none; margin-bottom: 12px; font-size: 13px; font-weight: 500;"></small>
 
       <div class="modal-actions">
-        <button type="button" class="btn-cancel" onclick="closeAll()">Cancel</button>
-        <button type="submit" class="btn-submit" id="btnVerify">Verify & Continue</button>
+        <button type="button" class="btn btn-outline" onclick="closeAll()">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="btnVerify">Verify & Continue</button>
       </div>
     </form>
+  </div>
+</div>
+<div class="modal-overlay" id="planModal">
+  <div class="modal-card plan-modal">
+    <h2>Select Your Kit</h2>
+    <p>Choose your Kit Fee to determine your commission share percentage.</p>
+
+    <div class="plans-grid">
+      <div class="plan-option" onclick="selectPlan(this, 120, '2%')">
+        <div class="plan-fee">₹120</div>
+        <div class="plan-share">2% Share</div>
+      </div>
+      <div class="plan-option" onclick="selectPlan(this, 300, '3%')">
+        <div class="plan-fee">₹300</div>
+        <div class="plan-share">3% Share</div>
+      </div>
+      <div class="plan-option" onclick="selectPlan(this, 600, '4%')">
+        <div class="plan-fee">₹600</div>
+        <div class="plan-share">4% Share</div>
+      </div>
+      <div class="plan-option" onclick="selectPlan(this, 900, '5%')">
+        <div class="plan-fee">₹900</div>
+        <div class="plan-share">5% Share</div>
+      </div>
+      <div class="plan-option" onclick="selectPlan(this, 1200, '6%')">
+        <div class="plan-fee">₹1,200</div>
+        <div class="plan-share">6% Share</div>
+      </div>
+      <div class="plan-option" onclick="selectPlan(this, 2400, '8%')">
+        <div class="plan-fee">₹2,400</div>
+        <div class="plan-share">8% Share</div>
+      </div>
+      <div class="plan-option" onclick="selectPlan(this, 6000, '10%')">
+        <div class="plan-fee">₹6,000</div>
+        <div class="plan-share">10% Share</div>
+      </div>
+      <div class="plan-option" onclick="selectPlan(this, 12000, '12%')">
+        <div class="plan-fee">₹12,000</div>
+        <div class="plan-share">12% Share</div>
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="closeAll()">Cancel</button>
+      <button class="btn btn-primary" id="btnProceedPayment" disabled onclick="startPayment()">Proceed to Payment</button>
+    </div>
   </div>
 </div>
 
@@ -119,6 +174,7 @@
   }
 
   // 2. MODAL LOGIC
+
   window.openDetailsModal = () => {
     document.getElementById('detailsModal').classList.add('active');
   };
@@ -158,15 +214,37 @@
       btn.innerText = "Verify & Continue";
       btn.disabled = false;
     } else {
-      // Success: Move to Milestone 4 (The Plan Selection)
+      // Success: Close enrollment form and open Plan Selection
       window.closeAll();
-      alert("Details saved! Moving to plan selection...");
-      // We will trigger the Plan Modal here in the next step.
+      document.getElementById('planModal').classList.add('active');
     }
   });
 
   // Run protection check
   initDashboard();
+
+  // Store the chosen plan details globally
+  window.chosenPlanFee = 0;
+  window.chosenPlanShare = '';
+
+  window.selectPlan = (element, fee, share) => {
+    // Remove 'selected' class from all cards
+    document.querySelectorAll('.plan-option').forEach(card => {
+      card.classList.remove('selected');
+    });
+
+    // Add 'selected' class to the clicked card
+    element.classList.add('selected');
+
+    // Save the values
+    window.chosenPlanFee = fee;
+    window.chosenPlanShare = share;
+
+    // Enable the payment button
+    const payBtn = document.getElementById('btnProceedPayment');
+    payBtn.disabled = false;
+    payBtn.innerText = `Pay ₹${fee} Now`;
+  };
 </script>
 
 </body>
