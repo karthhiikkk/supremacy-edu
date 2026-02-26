@@ -46,54 +46,56 @@
     </div>
 
     <script type="module">
-        import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm'
+    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm'
 
-        // TODO: Replace with your Supabase Project URL and Anon Key
-        const supabaseUrl = 'sb_publishable_er7TxyaoL2bTTUAKKEplfA_vj5IHVxM';
-        const supabaseAnonKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRsc3pxYXN2cXVianVqa293cnRsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzIxMjQxOTUsImV4cCI6MjA4NzcwMDE5NX0.BBgj6hx8OD8GneOdali0dLwR9Yrpo6_kqfM-Iwo0G5o';
-        const supabase = createClient(supabaseUrl, supabaseAnonKey);
+    const supabaseUrl = 'https://dlszqasvqubjujkowrtl.supabase.co';
+    const supabaseAnonKey = 'sb_publishable_er7TxyaoL2bTTUAKKEplfA_vj5IHVxM';
+    const supabase = createClient(supabaseUrl, supabaseAnonKey);
 
-        window.handleSignup = async () => {
-    const email = document.getElementById('email').value;
-    const password = document.getElementById('password').value;
-    const fullName = document.getElementById('fullName').value;
-    const phone = document.getElementById('phone').value;
+    window.handleSignup = async () => {
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+        const fullName = document.getElementById('fullName').value;
+        const phone = document.getElementById('phone').value;
+        const messageDiv = document.getElementById('message');
 
-    try {
-        // 1. Create the Auth User
-        const { data: authData, error: authError } = await supabase.auth.signUp({
-            email: email,
-            password: password,
-        });
+        try {
+            // 1. Create the Auth User
+            const { data: authData, error: authError } = await supabase.auth.signUp({
+                email: email,
+                password: password,
+            });
 
-        if (authError) throw authError;
+            if (authError) throw authError;
 
-        if (authData.user) {
-            // 2. Generate a simple unique referral code (e.g., NAME123)
-            const randomID = Math.random().toString(36).substring(2, 7).toUpperCase();
-            const referralCode = `${fullName.substring(0, 3).toUpperCase()}-${randomID}`;
+            if (authData.user) {
+                // 2. Generate referral code
+                const randomID = Math.random().toString(36).substring(2, 7).toUpperCase();
+                const referralCode = `${fullName.substring(0, 3).toUpperCase()}-${randomID}`;
 
-            // 3. Insert into the 'profiles' table
-            const { error: profileError } = await supabase
-                .from('profiles')
-                .insert([
-                    { 
-                        id: authData.user.id, // Links to the Auth ID
-                        name: fullName, 
-                        phone: phone,
-                        referral_code: referralCode
-                    }
-                ]);
+                // 3. Insert into the 'profiles' table
+                const { error: profileError } = await supabase
+                    .from('profiles')
+                    .insert([
+                        { 
+                            id: authData.user.id, 
+                            name: fullName, 
+                            phone: phone,
+                            referral_code: referralCode
+                        }
+                    ]);
 
-            if (profileError) throw profileError;
+                if (profileError) throw profileError;
 
-            alert("Signup successful! Please login.");
-            window.location.href = "login.html";
+                // 4. Success! Redirect directly to dashboard
+                // Since 'Confirm Email' is off, they are already authenticated.
+                window.location.href = "dashboard.html";
+            }
+        } catch (err) {
+            messageDiv.innerText = err.message;
+            console.error(err);
         }
-    } catch (err) {
-        alert(err.message);
-    }
-};
-    </script>
+    };
+</script>
 </body>
 </html>v

@@ -198,6 +198,32 @@ async function startPayment(plan) {
 
   rzp.open();
 }
+
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm'
+
+const supabaseUrl = 'sb_publishable_er7TxyaoL2bTTUAKKEplfA_vj5IHVxM';
+const supabaseAnonKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRsc3pxYXN2cXVianVqa293cnRsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzIxMjQxOTUsImV4cCI6MjA4NzcwMDE5NX0.BBgj6hx8OD8GneOdali0dLwR9Yrpo6_kqfM-Iwo0G5o';
+const supabase = createClient(supabaseUrl, supabaseAnonKey);
+
+async function checkUser() {
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) {
+        window.location.href = "login.html";
+    } else {
+        // Fetch profile data to fill the stats
+        const { data: profile } = await supabase
+            .from('profiles')
+            .select('*')
+            .eq('id', user.id)
+            .single();
+        
+        if (profile) {
+            document.querySelector('.top-bar h1').innerText = `Welcome, ${profile.name}`;
+        }
+    }
+}
+
+checkUser();
 </script>
 
 </body>
