@@ -60,41 +60,35 @@
         const messageDiv = document.getElementById('message');
 
         try {
-            // 1. Create the Auth User
-            const { data: authData, error: authError } = await supabase.auth.signUp({
-                email: email,
-                password: password,
-            });
+    // 1. Create the Auth User (Email & Password)
+    const { data: authData, error: authError } = await supabase.auth.signUp({
+        email: email,
+        password: password,
+    });
 
-            if (authError) throw authError;
+    if (authError) throw authError;
 
-            if (authData.user) {
-                // 2. Generate referral code
-                const randomID = Math.random().toString(36).substring(2, 7).toUpperCase();
-                const referralCode = `${fullName.substring(0, 3).toUpperCase()}-${randomID}`;
+    if (authData.user) {
+        // 2. Insert into the new 'referrers' table (Only Name & Phone for now)
+        const { error: dbError } = await supabase
+            .from('referrers') // <--- Changed from 'profiles'
+            .insert([
+                { 
+                    id: authData.user.id, 
+                    name: fullName, 
+                    phone: phone
+                }
+            ]);
 
-                // 3. Insert into the 'profiles' table
-                const { error: profileError } = await supabase
-                    .from('profiles')
-                    .insert([
-                        { 
-                            id: authData.user.id, 
-                            name: fullName, 
-                            phone: phone,
-                            referral_code: referralCode
-                        }
-                    ]);
+        if (dbError) throw dbError;
 
-                if (profileError) throw profileError;
-
-                // 4. Success! Redirect directly to dashboard
-                // Since 'Confirm Email' is off, they are already authenticated.
-                window.location.href = "dashboard.html";
-            }
-        } catch (err) {
-            messageDiv.innerText = err.message;
-            console.error(err);
-        }
+        // 3. Success! Redirect directly to dashboard
+        window.location.href = "dashboard.html";
+    }
+} catch (err) {
+    document.getElementById('message').innerText = err.message;
+    console.error(err);
+}
     };
 </script>
 </body>
