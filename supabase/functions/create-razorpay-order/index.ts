@@ -1,9 +1,10 @@
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
+
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 };
 
-// Use native Deno.serve (no imports required!)
 Deno.serve(async (req) => {
   // 1. Handle CORS Preflight
   if (req.method === 'OPTIONS') {
@@ -11,16 +12,13 @@ Deno.serve(async (req) => {
   }
 
   try {
-    // 2. Safely parse the JSON body
     const body = await req.json().catch(() => ({}));
     const { amount } = body;
 
-    // FIX #3: Validate Input
     if (!amount || typeof amount !== 'number' || amount <= 0) {
       throw new Error("A valid numerical amount is required.");
     }
 
-    // FIX #4: Safely fetch Environment Variables
     const key_id = Deno.env.get('RAZORPAY_KEY_ID');
     const key_secret = Deno.env.get('RAZORPAY_KEY_SECRET');
 
@@ -28,10 +26,22 @@ Deno.serve(async (req) => {
       throw new Error("Server config error: Missing Razorpay API keys.");
     }
 
-    // FIX #2: Safe Integer Math for Paise
-    const amountInPaise = Math.round(amount * 100);
+    // 2. Authenticate the User Making the Request
+    // We grab the Auth token sent by your frontend to know exactly WHO clicked the button
+    const authHeader = req.headers.get('Authorization');
+    if (!authHeader) throw new Error("Missing Authorization header");
 
-    // 3. Talk to Razorpay
+    const supabase = createClient(
+      Deno.env.get('SUPABASE_URL') ?? '',
+      Deno.env.get('SUPABASE_ANON_KEY') ?? '',
+      { global: { headers: { Authorization: authHeader } } }
+    );
+
+    const { data: { user }, error: authError } = await supabase.auth.getUser();
+    if (authError || !user) throw new Error("Unauthorized user.");
+
+    // 3. Generate the Secure Razorpay Order
+    const amountInPaise = Math.round(amount * 100);
     const response = await fetch('https://api.razorpay.com/v1/orders', {
       method: 'POST',
       headers: {
@@ -47,23 +57,33 @@ Deno.serve(async (req) => {
 
     const order = await response.json();
 
-    // FIX #1: Catch Razorpay API Errors explicitly
     if (!response.ok) {
       console.error("Razorpay API Error:", order);
       throw new Error(order.error?.description || "Failed to create order with Razorpay.");
     }
+
+    // 4. Log the "Ghost Order" into your new database table!
+    const { error: dbError } = await supabase.from('orders').insert({
+      user_id: user.id,
+      razorpay_order_id: order.id,
+      amount: amount,
+      status: 'pending'
+    });
+
+    if (dbError) {
+      console.error("Failed to log pending order:", dbError);
+      // We log the error but don't crash the function, so the user can still pay!
+    }
     
-    // 4. Send the successful Order ID back to your website
+    // 5. Send the Order ID back to the website
     return new Response(JSON.stringify(order), {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       status: 200,
     });
 
   } catch (error) {
-    // Safe Error Catching
     const errorMessage = error instanceof Error ? error.message : "An unknown server error occurred.";
     console.error("Function Error:", errorMessage);
-    
     return new Response(JSON.stringify({ error: errorMessage }), {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       status: 400,
