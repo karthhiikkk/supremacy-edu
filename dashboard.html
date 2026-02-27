@@ -9,8 +9,7 @@
   
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 </head>
-<body style="display: none;"> 
-  <div class="dashboard-layout">
+<body style="display: none;"> <div class="dashboard-layout">
   <aside class="sidebar">
     <div class="sidebar-logo">
       <h2>Supremacy Edu</h2>
@@ -45,17 +44,17 @@
 
     <div class="card">
       <div class="plan-section">
-      <div class="plan-header">
-        Your Active Plan
-        <button class="btn btn-primary" onclick="openDetailsModal()">Enroll / Upgrade Plan</button>
+        <div class="plan-header">
+          Your Active Plan
+          <button class="btn btn-primary" onclick="openDetailsModal()">Enroll / Upgrade Plan</button>
+        </div>
+        <div class="plan-status" id="planStatusInfo">
+          <strong>Status:</strong> No Active Plan
+        </div>
+        <div class="plan-helper">
+          Please complete your enrollment to receive your unique Referrer ID.
+        </div>
       </div>
-      <div class="plan-status" id="planStatusInfo">
-        <strong>Status:</strong> No Active Plan
-      </div>
-      <div class="plan-helper">
-        Please complete your enrollment to receive your unique Referrer ID.
-      </div>
-    </div>
     </div>
   </main>
 </div>
@@ -64,19 +63,11 @@
   <div class="modal-card">
     <h2>Enrollment Details</h2>
     <p>Confirm your info and enter the RDE Code provided to you.</p>
-
     <form id="detailsForm">
-      <div class="form-group">
-        <input type="text" id="fullName" placeholder="Full Name" required />
-      </div>
-      <div class="form-group">
-        <input type="tel" id="phone" placeholder="WhatsApp Number (10 digits)" pattern="[0-9]{10}" required />
-      </div>
-      <div class="form-group">
-        <input type="text" id="rdeCode" placeholder="RDE Code (Who referred you?)" required />
-      </div>
+      <div class="form-group"><input type="text" id="fullName" placeholder="Full Name" required /></div>
+      <div class="form-group"><input type="tel" id="phone" placeholder="WhatsApp Number" pattern="[0-9]{10}" required /></div>
+      <div class="form-group"><input type="text" id="rdeCode" placeholder="RDE Code" required /></div>
       <small id="rdeError" style="color:#EF4444; display:none; margin-bottom: 12px; font-size: 13px; font-weight: 500;"></small>
-
       <div class="modal-actions">
         <button type="button" class="btn btn-outline" onclick="closeAll()">Cancel</button>
         <button type="submit" class="btn btn-primary" id="btnVerify">Verify & Continue</button>
@@ -84,46 +75,20 @@
     </form>
   </div>
 </div>
+
 <div class="modal-overlay" id="planModal">
   <div class="modal-card plan-modal">
     <h2>Select Your Kit</h2>
-    <p>Choose your Kit Fee to determine your commission share percentage.</p>
-
     <div class="plans-grid">
-      <div class="plan-option" onclick="selectPlan(this, 120, '2%')">
-        <div class="plan-fee">₹120</div>
-        <div class="plan-share">2% Share</div>
-      </div>
-      <div class="plan-option" onclick="selectPlan(this, 300, '3%')">
-        <div class="plan-fee">₹300</div>
-        <div class="plan-share">3% Share</div>
-      </div>
-      <div class="plan-option" onclick="selectPlan(this, 600, '4%')">
-        <div class="plan-fee">₹600</div>
-        <div class="plan-share">4% Share</div>
-      </div>
-      <div class="plan-option" onclick="selectPlan(this, 900, '5%')">
-        <div class="plan-fee">₹900</div>
-        <div class="plan-share">5% Share</div>
-      </div>
-      <div class="plan-option" onclick="selectPlan(this, 1200, '6%')">
-        <div class="plan-fee">₹1,200</div>
-        <div class="plan-share">6% Share</div>
-      </div>
-      <div class="plan-option" onclick="selectPlan(this, 2400, '8%')">
-        <div class="plan-fee">₹2,400</div>
-        <div class="plan-share">8% Share</div>
-      </div>
-      <div class="plan-option" onclick="selectPlan(this, 6000, '10%')">
-        <div class="plan-fee">₹6,000</div>
-        <div class="plan-share">10% Share</div>
-      </div>
-      <div class="plan-option" onclick="selectPlan(this, 12000, '12%')">
-        <div class="plan-fee">₹12,000</div>
-        <div class="plan-share">12% Share</div>
-      </div>
+      <div class="plan-option" onclick="selectPlan(this, 120, '2%')"><div class="plan-fee">₹120</div><div class="plan-share">2% Share</div></div>
+      <div class="plan-option" onclick="selectPlan(this, 300, '3%')"><div class="plan-fee">₹300</div><div class="plan-share">3% Share</div></div>
+      <div class="plan-option" onclick="selectPlan(this, 600, '4%')"><div class="plan-fee">₹600</div><div class="plan-share">4% Share</div></div>
+      <div class="plan-option" onclick="selectPlan(this, 900, '5%')"><div class="plan-fee">₹900</div><div class="plan-share">5% Share</div></div>
+      <div class="plan-option" onclick="selectPlan(this, 1200, '6%')"><div class="plan-fee">₹1,200</div><div class="plan-share">6% Share</div></div>
+      <div class="plan-option" onclick="selectPlan(this, 2400, '8%')"><div class="plan-fee">₹2,400</div><div class="plan-share">8% Share</div></div>
+      <div class="plan-option" onclick="selectPlan(this, 6000, '10%')"><div class="plan-fee">₹6,000</div><div class="plan-share">10% Share</div></div>
+      <div class="plan-option" onclick="selectPlan(this, 12000, '12%')"><div class="plan-fee">₹12,000</div><div class="plan-share">12% Share</div></div>
     </div>
-
     <div class="modal-actions">
       <button class="btn btn-outline" onclick="closeAll()">Cancel</button>
       <button class="btn btn-primary" id="btnProceedPayment" disabled onclick="startPayment()">Proceed to Payment</button>
@@ -131,121 +96,177 @@
   </div>
 </div>
 
+<div class="modal-overlay" id="successModal">
+  <div class="modal-card" style="text-align: center;">
+    <h2 style="color: #059669;">🎉 Payment Successful!</h2>
+    <p>Welcome to Supremacy Edu. Your account is now active.</p>
+    <div style="background: #F8FAFC; padding: 24px; border-radius: 12px; margin: 24px 0; border: 2px dashed #CBD5E1;">
+      <p style="font-size: 14px; color: #64748B;">Your Unique Referrer ID</p>
+      <h1 id="generatedRefId" style="color: #0F172A; font-size: 32px; letter-spacing: 2px;">---</h1>
+    </div>
+    <button class="btn btn-primary" style="width: 100%;" onclick="location.reload()">Go to Dashboard</button>
+  </div>
+</div>
+
 <script type="module">
   import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm'
 
-  // CONFIGURATION
   const supabaseUrl = 'https://dlszqasvqubjujkowrtl.supabase.co'; 
   const supabaseAnonKey = 'sb_publishable_er7TxyaoL2bTTUAKKEplfA_vj5IHVxM';
   const supabase = createClient(supabaseUrl, supabaseAnonKey);
 
-  // 1. PROTECTION & INITIAL LOAD
-  async function initDashboard() {
-    const { data: { user }, error: authError } = await supabase.auth.getUser();
-
-    if (authError || !user) {
-      window.location.href = "login.html";
-      return;
-    }
-
-    // Fetch User Profile from 'referrers' table
-    const { data: profile, error: profileError } = await supabase
-      .from('referrers')
-      .select('*')
-      .eq('id', user.id)
-      .single();
-
-    if (profile) {
-      document.getElementById('welcomeText').innerText = `Welcome back, ${profile.name}!`;
-      document.getElementById('fullName').value = profile.name;
-      document.getElementById('phone').value = profile.phone || "";
-      
-      // Update plan info if already paid
-      if (profile.payment_status === 'paid') {
-          document.getElementById('planStatusInfo').innerHTML = `
-            <p style="color: #059669;"><strong>Status:</strong> Active (${profile.plan_type})</p>
-            <p style="margin-top: 10px; font-size: 16px;">Referrer ID: <strong>${profile.referrer_id}</strong></p>
-          `;
-      }
-    }
-
-    // Page is verified, show it
-    document.body.style.display = 'block';
-  }
-
-  // 2. MODAL LOGIC
-
-  window.openDetailsModal = () => {
-    document.getElementById('detailsModal').classList.add('active');
-  };
-
-  window.closeAll = () => {
-    document.querySelectorAll('.modal-overlay').forEach(el => el.classList.remove('active'));
-  };
-
-  // 3. LOGOUT LOGIC
-  window.logout = async () => {
-    await supabase.auth.signOut();
-    window.location.href = "login.html";
-  };
-
-  // 4. FORM SUBMISSION (Save RDE to Database)
-  document.getElementById('detailsForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const btn = document.getElementById('btnVerify');
-    btn.innerText = "Processing...";
-    btn.disabled = true;
-
-    const { data: { user } } = await supabase.auth.getUser();
-    const updates = {
-      name: document.getElementById('fullName').value,
-      phone: document.getElementById('phone').value,
-      rde_code: document.getElementById('rdeCode').value
-    };
-
-    const { error } = await supabase
-      .from('referrers')
-      .update(updates)
-      .eq('id', user.id);
-
-    if (error) {
-      document.getElementById('rdeError').innerText = error.message;
-      document.getElementById('rdeError').style.display = 'block';
-      btn.innerText = "Verify & Continue";
-      btn.disabled = false;
-    } else {
-      // Success: Close enrollment form and open Plan Selection
-      window.closeAll();
-      document.getElementById('planModal').classList.add('active');
-    }
-  });
-
-  // Run protection check
-  initDashboard();
-
-  // Store the chosen plan details globally
+  // Global State
   window.chosenPlanFee = 0;
   window.chosenPlanShare = '';
 
+  // 1. PROTECTION & INITIAL LOAD
+  async function initDashboard() {
+    try {
+      const { data: { user }, error: authError } = await supabase.auth.getUser();
+      if (authError || !user) {
+        window.location.replace("login.html");
+        return;
+      }
+      const { data: profile } = await supabase.from('referrers').select('*').eq('id', user.id).single();
+      if (profile) {
+        document.getElementById('welcomeText').innerText = `Welcome back, ${profile.name}!`;
+        document.getElementById('fullName').value = profile.name;
+        document.getElementById('phone').value = profile.phone || "";
+        if (profile.payment_status === 'paid') {
+          document.getElementById('planStatusInfo').innerHTML = `
+            <p style="color: #059669;"><strong>Status:</strong> Active (₹${profile.plan_type} Kit)</p>
+            <p style="margin-top: 10px; font-size: 16px;">Referrer ID: <strong>${profile.referrer_id}</strong></p>`;
+        }
+      }
+      document.body.style.display = 'block';
+    } catch (err) {
+      window.location.replace("login.html");
+    }
+  }
+
+  // 2. MODAL LOGIC (Global Scope)
+  window.openDetailsModal = () => document.getElementById('detailsModal').classList.add('active');
+  window.closeAll = () => document.querySelectorAll('.modal-overlay').forEach(el => el.classList.remove('active'));
+  window.logout = async () => { await supabase.auth.signOut(); window.location.replace("login.html"); };
+
+  // 3. ENROLLMENT FORM
+  document.getElementById('detailsForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('btnVerify');
+    btn.innerText = "Processing..."; btn.disabled = true;
+    const { data: { user } } = await supabase.auth.getUser();
+    const { error } = await supabase.from('referrers').update({
+      name: fullName.value, phone: phone.value, rde_code: rdeCode.value
+    }).eq('id', user.id);
+    if (error) {
+      rdeError.innerText = error.message; rdeError.style.display = 'block';
+    } else {
+      window.closeAll(); document.getElementById('planModal').classList.add('active');
+    }
+    btn.innerText = "Verify & Continue"; btn.disabled = false;
+  });
+
+  // 4. PLAN SELECTION
   window.selectPlan = (element, fee, share) => {
-    // Remove 'selected' class from all cards
-    document.querySelectorAll('.plan-option').forEach(card => {
-      card.classList.remove('selected');
-    });
-
-    // Add 'selected' class to the clicked card
+    document.querySelectorAll('.plan-option').forEach(card => card.classList.remove('selected'));
     element.classList.add('selected');
-
-    // Save the values
     window.chosenPlanFee = fee;
     window.chosenPlanShare = share;
-
-    // Enable the payment button
     const payBtn = document.getElementById('btnProceedPayment');
-    payBtn.disabled = false;
-    payBtn.innerText = `Pay ₹${fee} Now`;
+    payBtn.disabled = false; payBtn.innerText = `Pay ₹${fee} Now`;
   };
-</script>
 
+  // 5. RAZORPAY PAYMENT (The Secure Edge Function Handshake)
+  window.startPayment = async () => {
+    if (!window.chosenPlanFee) return;
+    const payBtn = document.getElementById('btnProceedPayment');
+    payBtn.innerText = "Securing Order..."; payBtn.disabled = true;
+
+    try {
+      // Step A: Request a secure Order ID from your Supabase Edge Function
+      const { data, error } = await supabase.functions.invoke('create-razorpay-order', {
+        body: { amount: window.chosenPlanFee }
+      });
+      
+      if (error) throw error; 
+
+      // Step B: Initialize Razorpay with the secure order_id from your server
+      const options = {
+        key: "rzp_test_SL5QmrUjsCBTzM", // IMPORTANT: Put your Test Key ID here!
+        amount: data.amount,
+        currency: "INR",
+        name: "Supremacy Edu",
+        description: "Kit Fee Enrollment",
+        order_id: data.id, // THE SECURE ID FROM SUPABASE
+        prefill: { name: fullName.value, contact: phone.value },
+        theme: { color: "#3b82f6" },
+        
+        // This handler runs ONLY if the payment is successful
+        handler: async function (response) {
+          payBtn.innerText = "Finalizing Account...";
+          const { data: { user } } = await supabase.auth.getUser();
+          
+          // 1. Save the official receipt to your 'payments' table
+          const { error: paymentError } = await supabase
+            .from('payments')
+            .insert([{
+              user_id: user.id,
+              razorpay_payment_id: response.razorpay_payment_id,
+              razorpay_order_id: response.razorpay_order_id,
+              amount: window.chosenPlanFee
+            }]);
+
+          if (paymentError) console.error("Error logging receipt:", paymentError);
+
+          // 2. Tell the database the payment is done (Triggers REF0001A generation!)
+          const { data: updatedData, error } = await supabase
+            .from('referrers')
+            .update({
+              payment_status: 'paid',
+              plan_type: window.chosenPlanFee.toString()
+            })
+            .eq('id', user.id)
+            .select('referrer_id') // Ask Supabase for the new ID!
+            .single();
+            
+          if (error) {
+            alert("Error fetching your new ID. Please contact support.");
+            console.error(error);
+            return;
+          }
+
+          // 3. Show the new sequential ID on the screen
+          window.closeAll();
+          document.getElementById('generatedRefId').innerText = updatedData.referrer_id;
+          document.getElementById('successModal').classList.add('active');
+        },
+        
+        // Re-enable button if user closes the checkout window
+        modal: {
+          ondismiss: function() {
+            payBtn.innerText = `Pay ₹${window.chosenPlanFee} Now`;
+            payBtn.disabled = false;
+          }
+        }
+      };
+      
+      const rzp = new window.Razorpay(options);
+      rzp.on('payment.failed', () => { 
+        alert("Payment Failed"); 
+        payBtn.innerText = `Pay ₹${window.chosenPlanFee} Now`; 
+        payBtn.disabled = false; 
+      });
+      rzp.open();
+      
+    } catch (err) {
+      alert("Error securing order. Please contact support.");
+      console.error(err);
+      payBtn.innerText = `Pay ₹${window.chosenPlanFee} Now`; 
+      payBtn.disabled = false;
+    }
+  };
+
+  initDashboard();
+</script>
 </body>
 </html>
