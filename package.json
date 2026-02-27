@@ -31,5 +31,8 @@
   "bugs": {
     "url": "https://github.com/karthhiikkk/supremacy-edu/issues"
   },
-  "homepage": "https://github.com/karthhiikkk/supremacy-edu#readme"
+  "homepage": "https://github.com/karthhiikkk/supremacy-edu#readme",
+  "devDependencies": {
+    "supabase": "^2.76.15"
+  }
 }
