@@ -5,6 +5,28 @@
     <title>Supremacy Edu - Signup</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="auth.css">
+    
+    <style>
+        /* 1. Remove the line at the back */
+        header {
+            border: none !important;
+            box-shadow: none !important;
+        }
+        
+        /* 2. Keep inputs safely inside the card */
+        .signup-card {
+            box-sizing: border-box !important;
+            width: 90% !important; /* Prevents touching screen edges on mobile */
+            max-width: 450px !important;
+            margin: 0 auto;
+        }
+
+        .input-group, .input-group input {
+            width: 100% !important;
+            box-sizing: border-box !important; /* Stops padding from pushing inputs out */
+            max-width: 100%;
+        }
+    </style>
 </head>
 <body class="auth-page">
 
@@ -60,36 +82,36 @@
         const messageDiv = document.getElementById('message');
 
         try {
-    // 1. Create the Auth User (Email & Password)
-    const { data: authData, error: authError } = await supabase.auth.signUp({
-        email: email,
-        password: password,
-    });
+            // 1. Create the Auth User
+            const { data: authData, error: authError } = await supabase.auth.signUp({
+                email: email,
+                password: password,
+            });
 
-    if (authError) throw authError;
+            if (authError) throw authError;
 
-    if (authData.user) {
-        // 2. Insert into the new 'referrers' table (Only Name & Phone for now)
-        const { error: dbError } = await supabase
-            .from('referrers') // <--- Changed from 'profiles'
-            .insert([
-                { 
-                    id: authData.user.id, 
-                    name: fullName, 
-                    phone: phone
-                }
-            ]);
+            if (authData.user) {
+                // 2. Insert into the referrers table
+                const { error: dbError } = await supabase
+                    .from('referrers') 
+                    .insert([
+                        { 
+                            id: authData.user.id, 
+                            name: fullName, 
+                            phone: phone
+                        }
+                    ]);
 
-        if (dbError) throw dbError;
+                if (dbError) throw dbError;
 
-        // 3. Success! Redirect directly to dashboard
-        window.location.href = "dashboard.html";
-    }
-} catch (err) {
-    document.getElementById('message').innerText = err.message;
-    console.error(err);
-}
+                // 3. Success! Redirect
+                window.location.href = "dashboard.html";
+            }
+        } catch (err) {
+            document.getElementById('message').innerText = err.message;
+            console.error(err);
+        }
     };
-</script>
+    </script>
 </body>
-</html>v
+</html>
